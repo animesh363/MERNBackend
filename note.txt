@@ -1,0 +1,5 @@
+index.js -> userRoute.js -> aith.js(Middleware) -> userController.js <-> userModel.js 
+
+
+
+

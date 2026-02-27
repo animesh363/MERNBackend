@@ -1,29 +1,32 @@
-import jwt from "jsonwebtoken"
-import SECRET
+import jwt from "jsonwebtoken";
 
-const auththenticate = (req, res, next) =>{
-    const authHeader = req.headers.authorization;
-    const token = authHeader.split(" ")[1]
-    const user = jwt.verify(token, SECRET)
+const SECRET = "hello123";
+const authenticate = (req, res, next) => {
+  const authHeader = req.headers.authorization;
 
-try{
-    const user = jwt.verify(token, SECRET)
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ message: "No token provided" });
+  }
+  const token = authHeader.split(" ")[1];
+  
+  try {
+    const user = jwt.verify(token, SECRET);
     req.user = user;
     next();
-}catch(err){
+  } catch (err) {
     console.log(err);
-    res.status(401).json({message:"Invalid Token"})
-}
-}
-
-const authorize = (...roles) =>{
-    return (req, res, next) =>{
-        if(roles.includes(req.user.roles)){
-            next();
-        }else{
-            res.status(403).json({message:"Unauthorised"})
-        }
-    }  
+    res.status(401).json({ message: "Invalid Token" });
+  }
 };
 
-export {auththenticate, authorize}
+const authorize = (...roles) => {
+  return (req, res, next) => {
+    if (roles.includes(req.user.role)) {
+      next();
+    } else {
+      res.status(403).json({ message: "Unauthorized" });
+    }
+  };
+};
+
+export { authenticate, authorize };

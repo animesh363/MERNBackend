@@ -31,7 +31,7 @@ const deleteUser = async (req, res) => {
 };
 
 const login = async (req, res) => {
-  const SECRET = process.env.JWT_SECRET; // ← moved here ✅
+  const SECRET = process.env.JWT_SECRET; 
   const { email, password } = req.body;
   const found = await userModel.findOne({ email });
   if (found) {
